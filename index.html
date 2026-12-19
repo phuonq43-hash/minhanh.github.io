@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Một Chút Tâm Thư Be Bé - Gửi Cloveris</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts hỗ trợ tiếng Việt dễ thương -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Mali:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Font chữ & cấu hình cơ bản */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-cute {
+            font-family: 'Baloo 2', cursive;
+        }
+
+        .font-mali {
+            font-family: 'Mali', cursive;
+        }
+
+        /* Nền sọc hồng pastel kết hợp ngôi sao mờ */
+        .bg-pastel-stars {
+            background-color: #fff6f9;
+            background-image:
+                repeating-linear-gradient(
+                    90deg,
+                    rgba(255, 224, 235, 0.52) 0px,
+                    rgba(255, 224, 235, 0.52) 26px,
+                    rgba(255, 255, 255, 0.75) 26px,
+                    rgba(255, 255, 255, 0.75) 52px
+                ),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 10 L35.5 21 L47 21 L37.7 27.8 L41.2 38.8 L32 32 L22.8 38.8 L26.3 27.8 L17 21 L28.5 21 Z' fill='%23ffd3e2' opacity='0.6'/%3E%3Cpath d='M8 44 L9.8 49.5 L15.5 49.5 L10.9 52.8 L12.6 58.3 L8 55 L3.4 58.3 L5.1 52.8 L0.5 49.5 L6.2 49.5 Z' fill='%23ffe0eb' opacity='0.65'/%3E%3C/svg%3E");
+            background-size: auto, 64px 64px;
+        }
+
+        /* Thanh cuộn màu hồng pastel */
+        .pink-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .pink-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 238, 244, 0.8);
+            border-radius: 999px;
+            margin: 8px 0;
+        }
+        .pink-scroll::-webkit-scrollbar-thumb {
+            background: #f49ebb;
+            border-radius: 999px;
+        }
+
+        /* Viền chữ trắng dày dễ thương */
+        .text-outline-white {
+            font-family: 'Baloo 2', cursive;
+            color: #cc5884;
+            -webkit-text-stroke: 5px #ffffff;
+            paint-order: stroke fill;
+            letter-spacing: 0.4px;
+        }
+        .text-outline-white-sm {
+            font-family: 'Baloo 2', cursive;
+            color: #cc5884;
+            -webkit-text-stroke: 4px #ffffff;
+            paint-order: stroke fill;
+        }
+
+        /* Nút hồng đất kiểu nổi 3D */
+        .btn-pink-3d {
+            background-color: #cc5884;
+            color: #ffffff;
+            box-shadow: 0 5px 0 #a33f66, 0 8px 18px rgba(204, 88, 132, 0.35);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.2s ease,
+                        opacity 0.3s ease;
+        }
+        .btn-pink-3d:active {
+            box-shadow: 0 2px 0 #a33f66, 0 4px 10px rgba(204, 88, 132, 0.3);
+        }
+
+        /* Nút trắng viền hồng đất kiểu nổi 3D */
+        .btn-white-3d {
+            background-color: #ffffff;
+            color: #cc5884;
+            border: 2.5px solid #f4bdd0;
+            box-shadow: 0 5px 0 #f2c2d3, 0 8px 16px rgba(204, 88, 132, 0.16);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.2s ease,
+                        opacity 0.3s ease;
+        }
+        .btn-white-3d:active {
+            box-shadow: 0 2px 0 #f2c2d3, 0 4px 8px rgba(204, 88, 132, 0.15);
+        }
+
+        /* Nền giấy kẻ ngang màu hồng nhạt cho Trang 1 */
+        .lined-pink-paper {
+            background-color: #fff3f7;
+            background-image:
+                linear-gradient(90deg, transparent 34px, rgba(235, 138, 170, 0.45) 34px, rgba(235, 138, 170, 0.45) 35.5px, transparent 35.5px, transparent 38px, rgba(235, 138, 170, 0.28) 38px, rgba(235, 138, 170, 0.28) 39px, transparent 39px),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 27px,
+                    rgba(244, 179, 200, 0.45) 27px,
+                    rgba(244, 179, 200, 0.45) 28.5px
+                );
+        }
+
+        /* Nền caro hồng nhạt lót dưới giấy */
+        .gingham-pink {
+            background-color: #ffdbe7;
+            background-image:
+                linear-gradient(45deg, rgba(255, 255, 255, 0.55) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.55) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.55) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.55) 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+
+        /* Hiệu ứng chấm bi halftone hồng phía sau Trang 1 */
+        .halftone-dots {
+            background-image: radial-gradient(circle, #ff9ebb 2.5px, transparent 2.8px);
+            background-size: 11px 11px;
+            -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 72%);
+            mask-image: radial-gradient(circle at center, black 35%, transparent 72%);
+        }
+
+        /* Chuyển cảnh mượt giữa các trang */
+        .page-section {
+            position: absolute;
+            inset: 0;
+            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .page-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(18px) scale(0.98);
+        }
+        .page-active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Animation nảy nhẹ / lơ lửng */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-6px) rotate(-1deg); }
+        }
+        @keyframes floatSlowRight {
+            0%, 100% { transform: translateY(0) rotate(5deg); }
+            50% { transform: translateY(-6px) rotate(1deg); }
+        }
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes popEmoji {
+            0% { transform: scale(0.5) rotate(-12deg); opacity: 0; }
+            65% { transform: scale(1.18) rotate(6deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        .animate-float-l { animation: floatSlow 3.4s infinite ease-in-out; }
+        .animate-float-r { animation: floatSlowRight 3.7s infinite ease-in-out; }
+        .animate-gentle-bounce { animation: gentleBounce 1.9s infinite ease-in-out; }
+        .animate-pop-emoji { animation: popEmoji 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+        /* Hạt tim / pháo giấy bay */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            animation: flyUp 1.5s ease-out forwards;
+        }
+        @keyframes flyUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.75) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-190px) scale(1.35) rotate(28deg);
+            }
+        }
+    </style>
+</head>
+<body class="bg-pastel-stars relative select-none">
+
+    <!-- Khung ứng dụng căn giữa, tối ưu màn hình dọc điện thoại -->
+    <div id="app" class="relative w-full h-full max-w-md mx-auto overflow-hidden">
+
+        <!-- ========================================================== -->
+        <!-- TRANG 0: BỨC THƯ "MỘT CHÚT TÂM THƯ BE BÉ"                  -->
+        <!-- ========================================================== -->
+        <section id="page0" class="page-section page-active flex flex-col items-center justify-center p-4 sm:p-5">
+            <!-- Trang trí lấp lánh góc -->
+            <div class="absolute top-5 left-5 text-pink-300 text-2xl animate-pulse pointer-events-none">✨</div>
+            <div class="absolute top-10 right-6 text-pink-300 text-xl animate-pulse pointer-events-none" style="animation-delay:0.6s">🌸</div>
+
+            <div class="relative w-full max-h-[78vh] flex flex-col">
+                <!-- Nơ SVG trên trái -->
+                <div class="absolute -top-5 -left-3 z-20 animate-float-l pointer-events-none drop-shadow-md">
+                    <svg width="52" height="42" viewBox="0 0 64 52" fill="none">
+                        <path d="M29 24C21 10 4 6 4 19C4 30 20 31 29 24Z" fill="#ff9ebb" stroke="#e26b92" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M35 24C43 10 60 6 60 19C60 30 44 31 35 24Z" fill="#ff9ebb" stroke="#e26b92" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M28 27L16 47L25 43L31 30" fill="#ffb8ce" stroke="#e26b92" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M36 27L48 47L39 43L33 30" fill="#ffb8ce" stroke="#e26b92" stroke-width="2.5" stroke-linejoin="round"/>
+                        <circle cx="32" cy="24" r="6.5" fill="#ff7aa5" stroke="#e26b92" stroke-width="2.5"/>
+                    </svg>
+                </div>
+                <!-- Nơ SVG trên phải -->
+                <div class="absolute -top-4 -right-2 z-20 animate-float-r pointer-events-none drop-shadow-md">
+                    <svg width="42" height="34" viewBox="0 0 64 52" fill="none">
+                        <path d="M29 24C21 10 4 6 4 19C4 30 20 31 29 24Z" fill="#ffc2d4" stroke="#e26b92" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M35 24C43 10 60 6 60 19C60 30 44 31 35 24Z" fill="#ffc2d4" stroke="#e26b92" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M28 27L16 47L25 43L31 30" fill="#ffd9e4" stroke="#e26b92" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M36 27L48 47L39 43L33 30" fill="#ffd9e4" stroke="#e26b92" stroke-width="2.5" stroke-linejoin="round"/>
+                        <circle cx="32" cy="24" r="6.5" fill="#ff8fb3" stroke="#e26b92" stroke-width="2.5"/>
+                    </svg>
+                </div>
+
+                <!-- Thẻ thư trắng viền hồng bo tròn -->
+                <div class="bg-white/95 backdrop-blur-sm border-[5px] border-[#ffc6d9] rounded-[30px] shadow-[0_14px_35px_rgba(226,115,150,0.25)] p-4 flex flex-col max-h-full overflow-hidden">
+                    <header class="text-center pb-2.5 pt-1 shrink-0">
+                        <h1 class="font-cute text-[23px] sm:text-[26px] font-extrabold text-[#cc5884] leading-tight flex items-center justify-center gap-1.5">
+                            <span>🎀</span>
+                            <span>Một Chút Tâm Thư Be Bé</span>
+                            <span>✨</span>
+                        </h1>
+                        <div class="w-24 h-1 bg-[#ffd6e4] rounded-full mx-auto mt-1"></div>
+                    </header>
+
+                    <!-- Nội dung cuộn được -->
+                    <div id="letterScrollBox" class="pink-scroll flex-1 overflow-y-auto bg-[#fff9fb] border-2 border-[#ffe0eb] rounded-2xl p-4 text-[#5c3d4a] text-[15px] leading-relaxed font-semibold space-y-3.5 select-text">
+                        <p>
+                            Xin chào Cloveris, xin chào đồng Cỏ, tớ là Lãng aka Minh Anh. Tớ xin phép tặng Cloveris của chúng ta một trang web này🥳🥳 hãy tìm tên mình và đọc nhe🫢
+                        </p>
+                        <p>
+                            Trước hết, tớ xin chúc mọi người có một cái giáng sinh thật vui vẻ, chúc mọi người thi thật tốt vì đợt này là mùa thi mất rùi💯🫠 chúc mọi người có một cái nô en ấm áp bên người thương (CORTIS) nhenn😆😆
+                        </p>
+                        <p>
+                            Hiện tại ở ngoài Bắc hình như cũng đang khá lạnh, yêu cầu các đồng Cỏ phải FaSHioN và phải thật ấm áp nhé!💃🏻💃🏻Nhớ uống nước đầy đủ, ăn no ngủ kĩ vì tụi mình vẫn còn là côn nít đó👶🏿(không ấm qua Minh Anh thơm phát 💆🏻‍♂️)
+                        </p>
+                        <p>
+                            Dù mới đồng hành với mọi người không lâu, nhưng mọi người để lại cho Minh Anh quá nhiều kỷ niệm đẹp (xin phép khắc ghi vào tâm trí nhé 😏) tui mới vô và cũng không ngờ là mọi người có thể nhớ được sinh nhật tui luôn cơ, và điều làm tui bất ngờ hơn nữa chính là hơn 40 lời chúc từ Cloveris đã bay thẳng vào mặt tui🤧🤧 va toi da khoc😭🥀
+                        </p>
+                        <p>
+                            Đây chỉ là những lời chúc bé nhỏ từ một người xa lạ đã coi mọi người là gia đình, mong mọi người cảm thấy vui vẻ và hãy giữ tâm trạng thoải mái nhất trước khi đọc nhéee🥹🫶🏻
+                        </p>
+                        <div class="pt-3 mt-3 border-t-2 border-dashed border-[#ffd1e1] text-right font-bold text-[#c9537f] space-y-0.5">
+                            <p>gửi: <span class="font-extrabold tracking-wide">CLOVERIS</span></p>
+                            <p>người gửi: <span class="font-extrabold">Minh Anh</span></p>
+                        </div>
+                        <div class="text-center pt-1 pb-1 text-pink-300 text-xs font-bold tracking-widest">
+                            · · · 💗 · · ·
+                        </div>
+                    </div>
+
+                    <!-- Gợi ý lướt xuống -->
+                    <div id="scrollHint0" class="text-center pt-2 text-xs font-bold text-[#e07a9f] flex items-center justify-center gap-1 transition-opacity duration-300 shrink-0">
+                        <span>Lướt xuống đọc hết nhéee</span>
+                        <span class="animate-bounce inline-block">👇</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút "tiếp theoo" hiện lên khi cuộn hết thư -->
+            <div id="nextBtnWrap" class="mt-5 h-16 flex items-center justify-center transition-all duration-500 opacity-0 scale-75 pointer-events-none">
+                <button id="goPage1Btn" class="btn-pink-3d rounded-2xl px-9 py-2.5 cursor-pointer flex items-center justify-center">
+                    <span class="text-outline-white text-[26px] font-extrabold leading-none">
+                        tiếp theoo
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- TRANG 1: MERRY CHRISTMAS W MINH ANH + CUỘN XUỐNG CÂU HỎI    -->
+        <!-- ========================================================== -->
+        <section id="page1" class="page-section page-hidden pink-scroll overflow-y-auto overflow-x-hidden">
+            
+            <!-- PHẦN 1A: THẺ MERRY CHRISTMAS (giống Hình 1) -->
+            <div class="min-h-[92vh] w-full flex flex-col items-center justify-center px-5 py-10 relative">
+                
+                <!-- Cụm tấm giấy kẻ ngang + cánh thiên thần + nơ + ghim + halftone -->
+                <div class="relative w-full max-w-[360px] my-8">
+                    <!-- Chấm bi halftone hồng phía sau góc phải -->
+                    <div class="halftone-dots absolute -top-12 -right-6 w-52 h-44 opacity-80 pointer-events-none z-0"></div>
+                    <div class="halftone-dots absolute -bottom-8 -right-4 w-32 h-28 opacity-65 pointer-events-none z-0"></div>
+
+                    <!-- Lớp lót caro hồng phía sau -->
+                    <div class="gingham-pink absolute -bottom-2.5 -left-1.5 -right-1.5 top-4 rounded-xl border border-[#f8c4d6] z-0"></div>
+
+                    <!-- Đôi cánh thiên thần pixel SVG phía trên trái -->
+                    <div class="absolute -top-12 left-1 z-20 pointer-events-none drop-shadow-sm">
+                        <svg width="130" height="72" viewBox="0 0 130 72" fill="none">
+                            <!-- Cánh trái -->
+                            <path d="M56 54C42 62 24 64 16 52C8 40 2 24 10 14C16 7 28 12 36 22C44 32 54 44 56 54Z" fill="#ffffff" stroke="#f095b8" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M50 50C38 55 24 56 18 46C14 39 11 26 16 20C21 15 30 20 36 28" fill="#ffd9e6"/>
+                            <path d="M36 42C32 42 30 46 33 49C36 52 41 49 41 45" stroke="#e679a3" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Cánh phải -->
+                            <path d="M74 54C88 62 106 64 114 52C122 40 128 24 120 14C114 7 102 12 94 22C86 32 76 44 74 54Z" fill="#ffffff" stroke="#f095b8" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M80 50C92 55 106 56 112 46C116 39 119 26 114 20C109 15 100 20 94 28" fill="#ffd9e6"/>
+                            <path d="M94 42C98 42 100 46 97 49C94 52 89 49 89 45" stroke="#e679a3" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <!-- Nơ ruy băng hồng phía trên cánh -->
+                    <div class="absolute -top-20 left-8 z-30 animate-float-l pointer-events-none drop-shadow-md">
+                        <svg width="74" height="58" viewBox="0 0 64 52" fill="none">
+                            <path d="M29 24C21 10 4 6 4 19C4 30 20 31 29 24Z" fill="#f7b4c9" stroke="#d47295" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M35 24C43 10 60 6 60 19C60 30 44 31 35 24Z" fill="#f7b4c9" stroke="#d47295" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M28 27L16 47L25 43L31 30" fill="#fccbd9" stroke="#d47295" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M36 27L48 47L39 43L33 30" fill="#fccbd9" stroke="#d47295" stroke-width="2" stroke-linejoin="round"/>
+                            <circle cx="32" cy="24" r="6" fill="#ec8cad" stroke="#d47295" stroke-width="2"/>
+                        </svg>
+                    </div>
+
+                    <!-- Đinh ghim hồng góc trên phải -->
+                    <div class="absolute -top-6 -right-3 z-30 pointer-events-none drop-shadow-md">
+                        <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                            <path d="M16 32L9 39" stroke="#8f8388" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M22 10L38 26L33 31L27 25L18 34L14 30L23 21L17 15L22 10Z" fill="#f49ebb" stroke="#c86588" stroke-width="2" stroke-linejoin="round"/>
+                            <ellipse cx="32" cy="16" rx="8" ry="4" transform="rotate(45 32 16)" fill="#ffd1e1" stroke="#c86588" stroke-width="2"/>
+                        </svg>
+                    </div>
+
+                    <!-- Tấm giấy kẻ ngang chính -->
+                    <div class="lined-pink-paper relative z-10 rounded-xl border-2 border-[#f4bfd1] shadow-[0_10px_25px_rgba(218,125,157,0.2)] px-6 pt-12 pb-8 text-center">
+                        <!-- Cúc áo ngôi sao hồng góc trái dưới -->
+                        <div class="absolute -left-4 bottom-8 z-20 pointer-events-none drop-shadow-md">
+                            <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                                <path d="M24 4L29.5 16.5L43 18L33 27.5L35.8 41L24 34.5L12.2 41L15 27.5L5 18L18.5 16.5L24 4Z" fill="#f9c2d4" stroke="#d47c9b" stroke-width="2" stroke-linejoin="round"/>
+                                <circle cx="21" cy="22" r="1.8" fill="#a85573"/>
+                                <circle cx="27" cy="22" r="1.8" fill="#a85573"/>
+                                <circle cx="21" cy="28" r="1.8" fill="#a85573"/>
+                                <circle cx="27" cy="28" r="1.8" fill="#a85573"/>
+                            </svg>
+                        </div>
+
+                        <h2 class="font-cute text-[28px] sm:text-[31px] font-extrabold text-[#cc5884] leading-[1.2] tracking-wide drop-shadow-sm">
+                            Merry Christmas<br>
+                            w Minh Anh
+                        </h2>
+                        <p class="font-mali text-[12px] sm:text-[13px] font-bold text-[#c45b83] mt-5 tracking-wide">
+                            xin phép tặng cục dàng một nụ hôn lốc xoáy
+                        </p>
+                    </div>
+
+                    <!-- Nơ ruy băng hồng góc dưới phải -->
+                    <div class="absolute -bottom-16 -right-1 z-20 animate-float-r pointer-events-none drop-shadow-md">
+                        <svg width="78" height="62" viewBox="0 0 64 52" fill="none">
+                            <path d="M29 24C21 10 4 6 4 19C4 30 20 31 29 24Z" fill="#f7b4c9" stroke="#d47295" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M35 24C43 10 60 6 60 19C60 30 44 31 35 24Z" fill="#f7b4c9" stroke="#d47295" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M28 27L16 47L25 43L31 30" fill="#fccbd9" stroke="#d47295" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M36 27L48 47L39 43L33 30" fill="#fccbd9" stroke="#d47295" stroke-width="2" stroke-linejoin="round"/>
+                            <circle cx="32" cy="24" r="6" fill="#ec8cad" stroke="#d47295" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Gợi ý lướt xuống gặp câu hỏi -->
+                <div class="mt-14 text-center text-[#cc5884] font-mali font-bold text-sm flex flex-col items-center gap-1 animate-gentle-bounce">
+                    <span>lướt xuống nhee</span>
+                    <span class="text-xl">↓</span>
+                </div>
+            </div>
+
+            <!-- PHẦN 1B: KHU VỰC CÂU HỎI (Hình 2 -> Hình 6) -->
+            <div id="questionArea" class="min-h-[92vh] w-full flex flex-col items-center justify-center px-5 py-12 relative">
+                
+                <!-- Khung câu hỏi bo tròn màu hồng nhạt + Emoji thay con thỏ -->
+                <div class="relative w-full max-w-[360px] mb-9">
+                    <!-- Emoji cảm xúc thay cho con thỏ pixel -->
+                    <div id="qEmoji" class="text-[54px] leading-none ml-4 -mb-4 relative z-20 drop-shadow-md inline-block animate-pop-emoji">
+                        🫣
+                    </div>
+
+                    <!-- Hộp câu hỏi -->
+                    <div class="relative z-10 bg-[#ffd9e6]/95 border-2 border-[#f4b6cc] rounded-[42px] px-6 py-5 text-center shadow-[0_8px_20px_rgba(226,115,150,0.18)]">
+                        <p id="qText" class="text-outline-white-sm text-[21px] sm:text-[23px] font-extrabold leading-snug">
+                            cục dàng có muốn đọc tâm thư hong??
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Hàng 2 nút "DẠ CÓ" và "DẠ HĂM" -->
+                <div id="buttonsRow" class="w-full max-w-[360px] min-h-[150px] flex items-center justify-center gap-5 sm:gap-7 relative">
+                    <button id="yesBtn" class="btn-pink-3d font-cute font-extrabold text-[22px] px-7 py-3 rounded-2xl cursor-pointer z-20 whitespace-nowrap">
+                        DẠ CÓ
+                    </button>
+
+                    <button id="noBtn" class="btn-white-3d font-cute font-extrabold text-[20px] px-6 py-3 rounded-2xl cursor-pointer z-10 whitespace-nowrap">
+                        DẠ HĂM
+                    </button>
+                </div>
+
+                <!-- Chú thích nhỏ vui vui ở dưới -->
+                <p id="qSubHint" class="mt-6 text-xs font-mali font-semibold text-[#d47295] opacity-80 text-center">
+                    (chọn cho kỹ nhe cục dàng 🎀)
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- TRANG 7: TRANG CHỜ / PLACEHOLDER                            -->
+        <!-- ========================================================== -->
+        <section id="page7" class="page-section page-hidden flex flex-col items-center justify-center p-6 text-center">
+            <div class="relative bg-white/95 border-[5px] border-[#ffc6d9] rounded-[32px] p-8 max-w-xs w-full shadow-[0_14px_35px_rgba(226,115,150,0.28)]">
+                <!-- Nơ SVG trên đỉnh -->
+                <div class="absolute -top-6 left-1/2 -translate-x-1/2 animate-gentle-bounce drop-shadow-md">
+                    <svg width="62" height="48" viewBox="0 0 64 52" fill="none">
+                        <path d="M29 24C21 10 4 6 4 19C4 30 20 31 29 24Z" fill="#ff9ebb" stroke="#e26b92" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M35 24C43 10 60 6 60 19C60 30 44 31 35 24Z" fill="#ff9ebb" stroke="#e26b92" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M28 27L16 47L25 43L31 30" fill="#ffb8ce" stroke="#e26b92" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M36 27L48 47L39 43L33 30" fill="#ffb8ce" stroke="#e26b92" stroke-width="2.5" stroke-linejoin="round"/>
+                        <circle cx="32" cy="24" r="6.5" fill="#ff7aa5" stroke="#e26b92" stroke-width="2.5"/>
+                    </svg>
+                </div>
+
+                <div class="text-5xl mb-3 mt-2">🎀💌</div>
+                <h2 class="font-cute text-[24px] font-extrabold text-[#cc5884] leading-snug mb-2">
+                    Trang 7 đang được Minh Anh ấp ủ...
+                </h2>
+                <p class="font-mali text-sm font-semibold text-[#7d5566] mb-6">
+                    Cảm ơn cục dàng đã bấm <span class="text-[#cc5884] font-bold">DẠ CÓ</span> nha! Chờ Minh Anh cập nhật tiếp nheee 🥹🫶🏻
+                </p>
+
+                <button id="restartBtn" class="btn-pink-3d font-cute font-bold text-base px-7 py-2.5 rounded-full cursor-pointer">
+                    Quay lại từ đầu ↻
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Tham chiếu các trang
+        const page0 = document.getElementById('page0');
+        const page1 = document.getElementById('page1');
+        const page7 = document.getElementById('page7');
+
+        // Tham chiếu Trang 0
+        const letterScrollBox = document.getElementById('letterScrollBox');
+        const scrollHint0 = document.getElementById('scrollHint0');
+        const nextBtnWrap = document.getElementById('nextBtnWrap');
+        const goPage1Btn = document.getElementById('goPage1Btn');
+
+        // Tham chiếu khu vực câu hỏi Trang 1
+        const qEmoji = document.getElementById('qEmoji');
+        const qText = document.getElementById('qText');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const qSubHint = document.getElementById('qSubHint');
+        const restartBtn = document.getElementById('restartBtn');
+
+        // Dữ liệu 5 bước câu hỏi (Hình 2 -> Hình 6)
+        const questionSteps = [
+            {
+                emoji: '🫣',
+                text: 'cục dàng có muốn đọc tâm thư hong??',
+                yesScale: 1,
+                noScale: 1,
+                hideNo: false,
+                hint: '(chọn cho kỹ nhe cục dàng 🎀)'
+            },
+            {
+                emoji: '🥺',
+                text: 'Hăm đọc thật ạ 🥺',
+                yesScale: 1.18,
+                noScale: 0.82,
+                hideNo: false,
+                hint: '(suy nghĩ lại xíu đi màa...)'
+            },
+            {
+                emoji: '😢',
+                text: 'Bỏ đi thiệt ạa 😢',
+                yesScale: 1.36,
+                noScale: 0.64,
+                hideNo: false,
+                hint: '(nút bên phải hơi nhỏ rùi đó...)'
+            },
+            {
+                emoji: '😭',
+                text: 'Đừng đi màa 😭😭',
+                yesScale: 1.55,
+                noScale: 0.46,
+                hideNo: false,
+                hint: '(khóc thiệt lun gòi nè!!)'
+            },
+            {
+                emoji: '😤',
+                text: 'Hăm có cho đi nghe 😤😤',
+                yesScale: 1.85,
+                noScale: 0,
+                hideNo: true,
+                hint: '(hết đường thoát rùi, bấm DẠ CÓ thuiii!)'
+            }
+        ];
+
+        let currentStep = 0;
+        let isNextRevealed = false;
+
+        /**
+         * Hàm chuyển trang mượt mà
+         */
+        function showPage(target) {
+            [page0, page1, page7].forEach(p => {
+                p.classList.remove('page-active');
+                p.classList.add('page-hidden');
+            });
+            target.classList.remove('page-hidden');
+            target.classList.add('page-active');
+        }
+
+        /**
+         * Tạo hiệu ứng bắn tim / pháo giấy hồng
+         */
+        function spawnBurst(x, y, count = 18) {
+            const emojis = ['💗', '💖', '🎀', '✨', '🌸', '🫶🏻', '💕', '🍀'];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-particle text-2xl';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                const offsetX = (Math.random() - 0.5) * 200;
+                const offsetY = (Math.random() - 0.5) * 50;
+                el.style.left = `${x + offsetX}px`;
+                el.style.top = `${y + offsetY}px`;
+                el.style.animationDuration = `${1.0 + Math.random() * 0.8}s`;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1900);
+            }
+        }
+
+        /**
+         * Kiểm tra đã cuộn hết bức thư ở Trang 0 chưa
+         */
+        function checkLetterEnd() {
+            const atBottom = letterScrollBox.scrollTop + letterScrollBox.clientHeight >= letterScrollBox.scrollHeight - 14;
+            if (atBottom && !isNextRevealed) {
+                isNextRevealed = true;
+                nextBtnWrap.classList.remove('opacity-0', 'scale-75', 'pointer-events-none');
+                nextBtnWrap.classList.add('opacity-100', 'scale-100', 'animate-gentle-bounce');
+                scrollHint0.classList.add('opacity-0');
+            }
+        }
+
+        letterScrollBox.addEventListener('scroll', checkLetterEnd);
+        window.addEventListener('load', () => setTimeout(checkLetterEnd, 200));
+
+        // Bấm "tiếp theoo" -> chuyển sang Trang 1
+        goPage1Btn.addEventListener('click', () => {
+            const rect = goPage1Btn.getBoundingClientRect();
+            spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 12);
+            page1.scrollTop = 0;
+            showPage(page1);
+        });
+
+        /**
+         * Cập nhật giao diện câu hỏi theo bước hiện tại
+         */
+        function renderQuestionStep(stepIndex) {
+            const step = questionSteps[stepIndex];
+
+            // Phát lại animation pop cho emoji
+            qEmoji.classList.remove('animate-pop-emoji');
+            void qEmoji.offsetWidth; // trigger reflow
+            qEmoji.textContent = step.emoji;
+            qEmoji.classList.add('animate-pop-emoji');
+
+            qText.textContent = step.text;
+            qSubHint.textContent = step.hint;
+
+            // Hiệu ứng nút DẠ CÓ to dần
+            yesBtn.style.transform = `scale(${step.yesScale})`;
+
+            // Hiệu ứng nút DẠ HĂM nhỏ dần và ẩn ở bước cuối
+            if (step.hideNo) {
+                noBtn.style.transform = 'scale(0)';
+                noBtn.style.opacity = '0';
+                noBtn.style.pointerEvents = 'none';
+                setTimeout(() => {
+                    if (currentStep === questionSteps.length - 1) {
+                        noBtn.style.display = 'none';
+                    }
+                }, 260);
+            } else {
+                noBtn.style.display = 'inline-block';
+                noBtn.style.opacity = '1';
+                noBtn.style.pointerEvents = 'auto';
+                noBtn.style.transform = `scale(${step.noScale})`;
+            }
+        }
+
+        // Bấm "DẠ HĂM" -> sang bước tiếp theo (tới bước 5 thì dừng)
+        noBtn.addEventListener('click', () => {
+            if (currentStep < questionSteps.length - 1) {
+                currentStep++;
+                renderQuestionStep(currentStep);
+            }
+        });
+
+        // Bấm "DẠ CÓ" ở BẤT KỲ bước nào -> bắn tim bay & chuyển sang Trang 7
+        yesBtn.addEventListener('click', () => {
+            const rect = yesBtn.getBoundingClientRect();
+            spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
+            setTimeout(() => {
+                showPage(page7);
+            }, 380);
+        });
+
+        // Nút "Quay lại từ đầu" ở Trang 7 để test lại toàn bộ luồng
+        restartBtn.addEventListener('click', () => {
+            currentStep = 0;
+            renderQuestionStep(0);
+            page1.scrollTop = 0;
+            letterScrollBox.scrollTop = 0;
+            showPage(page0);
+        });
+    </script>
+</body>
+</html>
